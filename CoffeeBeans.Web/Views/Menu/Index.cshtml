@@ -1,0 +1,253 @@
+﻿@model CoffeeBeans.Web.Models.ViewModels.MenuViewModel
+@{
+    ViewData["Title"] = "إدارة المنيو";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/menu.css" />
+
+<div class="menu-container">
+
+    <ul class="nav nav-tabs" id="menuTabs">
+        <li class="nav-item">
+            <button class="nav-link active" data-tab="categories">التصنيفات</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-tab="items">الأصناف</button>
+        </li>
+    </ul>
+
+    <!-- ============ تاب التصنيفات ============ -->
+    <div class="tab-pane" id="tab-categories">
+        <div class="d-flex justify-content-between align-items-center my-3">
+            <h5 class="mb-0">التصنيفات</h5>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                + إضافة تصنيف
+            </button>
+        </div>
+
+        <table class="table table-hover bg-white rounded">
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>ترتيب العرض</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="categoriesTableBody">
+                @foreach (var cat in Model.Categories)
+                {
+                    <tr data-id="@cat.CategoryId">
+                        <td class="cat-name">@cat.Name</td>
+                        <td class="cat-order">@cat.DisplayOrder</td>
+                        <td>
+                            <span class="badge @(cat.IsActive ? "bg-success" : "bg-secondary") cat-status">
+                                @(cat.IsActive ? "مفعّل" : "معطّل")
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary btn-edit-category"
+                                    data-id="@cat.CategoryId" data-name="@cat.Name"
+                                    data-order="@cat.DisplayOrder" data-active="@cat.IsActive.ToString().ToLower()">
+                                تعديل
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete-category" data-id="@cat.CategoryId">
+                                حذف
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ تاب الأصناف ============ -->
+    <div class="tab-pane d-none" id="tab-items">
+        <div class="d-flex justify-content-between align-items-center my-3">
+            <h5 class="mb-0">الأصناف</h5>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addItemModal">
+                + إضافة صنف
+            </button>
+        </div>
+
+        <table class="table table-hover bg-white rounded">
+            <thead>
+                <tr>
+                    <th>اللون</th>
+                    <th>الاسم</th>
+                    <th>السعر</th>
+                    <th>التصنيف</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="itemsTableBody">
+                @foreach (var item in Model.Items)
+                {
+                    <tr data-id="@item.ItemId">
+                        <td><span class="color-dot" style="background:@item.ColorCode"></span></td>
+                        <td class="item-name">@item.Name</td>
+                        <td class="item-price">@item.Price.ToString("0.00")</td>
+                        <td class="item-category">@item.Category.Name</td>
+                        <td>
+                            <span class="badge @(item.IsAvailable ? "bg-success" : "bg-secondary") item-status">
+                                @(item.IsAvailable ? "متاح" : "غير متاح")
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary btn-edit-item"
+                                    data-id="@item.ItemId" data-name="@item.Name" data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                    data-category="@item.CategoryId" data-color="@item.ColorCode" data-available="@item.IsAvailable.ToString().ToLower()">
+                                تعديل
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete-item" data-id="@item.ItemId">
+                                حذف
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============ Modal: إضافة تصنيف ============ -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">إضافة تصنيف جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">اسم التصنيف</label>
+                    <input type="text" class="form-control" id="newCategoryName" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ترتيب العرض</label>
+                    <input type="number" class="form-control" id="newCategoryOrder" value="1" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success w-100" id="btnSaveNewCategory">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ Modal: تعديل تصنيف ============ -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تعديل التصنيف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editCategoryId" />
+                <div class="mb-3">
+                    <label class="form-label">اسم التصنيف</label>
+                    <input type="text" class="form-control" id="editCategoryName" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ترتيب العرض</label>
+                    <input type="number" class="form-control" id="editCategoryOrder" />
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="editCategoryActive" />
+                    <label class="form-check-label">مفعّل</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary w-100" id="btnSaveEditCategory">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ Modal: إضافة صنف ============ -->
+<div class="modal fade" id="addItemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">إضافة صنف جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">اسم الصنف</label>
+                    <input type="text" class="form-control" id="newItemName" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">السعر</label>
+                    <input type="number" step="0.01" class="form-control" id="newItemPrice" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">التصنيف</label>
+                    <select class="form-select" id="newItemCategory">
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.CategoryId">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">لون الكارت</label>
+                    <input type="color" class="form-control form-control-color" id="newItemColor" value="#8b5e3c" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success w-100" id="btnSaveNewItem">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ Modal: تعديل صنف ============ -->
+<div class="modal fade" id="editItemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تعديل الصنف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editItemId" />
+                <div class="mb-3">
+                    <label class="form-label">اسم الصنف</label>
+                    <input type="text" class="form-control" id="editItemName" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">السعر</label>
+                    <input type="number" step="0.01" class="form-control" id="editItemPrice" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">التصنيف</label>
+                    <select class="form-select" id="editItemCategory">
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.CategoryId">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">لون الكارت</label>
+                    <input type="color" class="form-control form-control-color" id="editItemColor" />
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="editItemAvailable" />
+                    <label class="form-check-label">متاح</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary w-100" id="btnSaveEditItem">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/menu.js"></script>
+}

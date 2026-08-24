@@ -1,0 +1,147 @@
+﻿@model CoffeeBeans.Web.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة تحكم المدير";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" />
+
+<div class="dash-container">
+
+    <!-- كروت الإحصائيات السريعة -->
+    <div class="dash-topbar">
+        <div class="dash-nav">
+            <a class="dash-nav-link" asp-controller="Dashboard" asp-action="DayClosing">🔒 تصفية وقفل اليومية</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="dash-nav-link" asp-controller="Users" asp-action="Index">👥 إدارة المستخدمين</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="dash-nav-link" asp-controller="Settings" asp-action="Index">⚙️ إعدادات النظام</a>
+            }
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">عدد طلبات اليوم</div>
+            <div class="stat-value">@Model.TodayOrdersCount</div>
+        </div>
+
+        <div class="stat-card highlight">
+            <div class="stat-label">صافي دخل اليوم</div>
+            <div class="stat-value">@Model.TodayNetIncome.ToString("0.00") ج.م</div>
+        </div>
+
+        <div class="stat-card @(Model.ChangePercentage >= 0 ? "positive" : "negative")">
+            <div class="stat-label">مقارنة بالأمس</div>
+            <div class="stat-value">
+                @if (Model.ChangePercentage >= 0)
+                {
+                    <span>▲ +@Model.ChangePercentage%</span>
+                }
+                else
+                {
+                    <span>▼ @Model.ChangePercentage%</span>
+                }
+            </div>
+            <div class="stat-sub">أمس: @Model.YesterdayNetIncome.ToString("0.00") ج.م</div>
+        </div>
+    </div>
+
+    <!-- الأكثر مبيعاً (اليومي) -->
+    <div class="best-sellers-section">
+        <h5>🔥 الأصناف الأكثر مبيعاً</h5>
+        @if (Model.BestSellers.Any())
+        {
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الصنف</th>
+                        <th>الكمية المباعة</th>
+                        <th>إجمالي الإيراد</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int rank = 1;
+                    }
+                    @foreach (var item in Model.BestSellers)
+                    {
+                        <tr>
+                            <td>@rank</td>
+                            <td>@item.ItemName</td>
+                            <td>@item.TotalQuantity</td>
+                            <td>@item.TotalRevenue.ToString("0.00") ج.م</td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">لا يوجد بيانات مبيعات كافية بعد</p>
+        }
+    </div>
+
+    <!-- تقرير الشهر الحالي -->
+    <div class="best-sellers-section mt-4">
+        <h5>📅 تقرير الشهر الحالي</h5>
+        <div class="stats-row mb-3">
+            <div class="stat-card highlight">
+                <div class="stat-label">صافي دخل الشهر</div>
+                <div class="stat-value">@Model.MonthlyNetIncome.ToString("0.00") ج.م</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">عدد طلبات الشهر</div>
+                <div class="stat-value">@Model.MonthlyOrdersCount</div>
+            </div>
+        </div>
+
+        @if (Model.MonthlyBestSellers.Any())
+        {
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الصنف</th>
+                        <th>الكمية المباعة</th>
+                        <th>إجمالي الإيراد</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int monthRank = 1;
+                    }
+                    @foreach (var item in Model.MonthlyBestSellers)
+                    {
+                        <tr>
+                            <td>@monthRank</td>
+                            <td>@item.ItemName</td>
+                            <td>@item.TotalQuantity</td>
+                            <td>@item.TotalRevenue.ToString("0.00") ج.م</td>
+                        </tr>
+                        monthRank++;
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">لا يوجد بيانات كافية عن الشهر الحالي بعد</p>
+        }
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        const last7Days = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Last7DaysSales));
+        const last30Days = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Last30DaysSales));
+    </script>
+    <script src="~/js/dashboard.js"></script>
+}

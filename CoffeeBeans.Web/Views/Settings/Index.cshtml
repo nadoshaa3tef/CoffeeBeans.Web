@@ -1,0 +1,69 @@
+﻿@model CoffeeBeans.Web.Models.Entities.AppSetting
+@{
+    ViewData["Title"] = "إعدادات النظام";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" />
+
+<div class="dash-container">
+    <div class="best-sellers-section">
+        <h5>⚙️ إعدادات النظام</h5>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">تاريخ ووقت بداية العمل الفعلي</label>
+            <p class="text-muted" style="font-size: 13px;">
+                أي طلب تم إنشاؤه قبل التاريخ والوقت ده هيتم استبعاده من كل التقارير (اليومية/الشهرية/الأكثر مبيعاً).
+                لو سبته فاضي، كل الطلبات هتدخل في التقارير عادي (وضع التجربة).
+            </p>
+            <input type="datetime-local" class="form-control form-control-lg w-auto" id="businessStartDate"
+                   value="@(Model.BusinessStartDate.HasValue ? Model.BusinessStartDate.Value.ToString("yyyy-MM-ddTHH:mm") : "")" />
+        </div>
+
+        <button class="btn btn-success" id="btnSaveSetting">حفظ</button>
+        <button class="btn btn-outline-secondary" id="btnClearSetting">إلغاء التاريخ (احسب كل الطلبات)</button>
+
+        <div class="alert alert-success mt-3 d-none" id="savedMsg">تم الحفظ بنجاح ✅</div>
+
+        @if (Model.BusinessStartDate.HasValue)
+        {
+            <div class="alert alert-info mt-3">
+                📌 التاريخ الحالي المحفوظ: <strong>@Model.BusinessStartDate.Value.ToString("yyyy-MM-dd HH:mm")</strong>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(function () {
+        function saveDate(value) {
+            $.ajax({
+                url: '/Settings/SetBusinessStartDate',
+                type: 'POST',
+                data: { businessStartDate: value },
+                success: function () {
+                    $('#savedMsg').removeClass('d-none');
+                    setTimeout(() => location.reload(), 1200);
+                },
+                error: function () {
+                    alert('❌ حدث خطأ أثناء الحفظ');
+                }
+            });
+        }
+
+        $('#btnSaveSetting').on('click', function () {
+            const value = $('#businessStartDate').val();
+            if (!value) {
+                alert('من فضلك اختر تاريخاً ووقتاً أولاً');
+                return;
+            }
+            saveDate(value);
+        });
+
+        $('#btnClearSetting').on('click', function () {
+            if (!confirm('هل أنت متأكد من إلغاء التاريخ؟ هيتم احتساب كل الطلبات (بما فيها التجريبية) في التقارير.')) return;
+            saveDate('');
+        });
+    });
+</script>

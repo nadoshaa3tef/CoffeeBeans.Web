@@ -1,0 +1,89 @@
+﻿body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f1ec;
+    margin: 0;
+}
+
+.main-navbar {
+    background: #6b4a2f;
+    padding: 12px 24px;
+}
+
+    .main-navbar .navbar-brand {
+        color: #fff;
+        font-weight: 800;
+        font-size: 20px;
+    }
+
+    .main-navbar .nav-link {
+        color: #f0e6db;
+        font-weight: 600;
+        padding: 8px 16px;
+    }
+
+        .main-navbar .nav-link:hover {
+            color: #fff;
+        }
+
+        .main-navbar .nav-link.active {
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+        }
+
+.main-content {
+    padding: 30px;
+}
+
+/* صفحة الهوم */
+.home-hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+    .home-hero h1 {
+        color: #6b4a2f;
+        font-weight: 800;
+    }
+
+.home-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.home-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 26px;
+    width: 220px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .home-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        color: #333;
+    }
+
+.home-card-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.home-card h4 {
+    color: #6b4a2f;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.home-card p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}

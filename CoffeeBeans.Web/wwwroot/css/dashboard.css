@@ -1,0 +1,130 @@
+﻿body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f1ec;
+    margin: 0;
+}
+
+.dash-container {
+    padding: 20px 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dash-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dash-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+    .stat-card.highlight {
+        background: #6b4a2f;
+        color: #fff;
+    }
+
+    .stat-card.positive .stat-value {
+        color: #1a9c56;
+    }
+
+    .stat-card.negative .stat-value {
+        color: #dc3545;
+    }
+
+.stat-label {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.stat-sub {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.chart-section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.chart-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.chart-tab {
+    border: 1px solid #d8c9b8;
+    background: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-weight: 600;
+    color: #6b4a2f;
+}
+
+    .chart-tab.active {
+        background: #6b4a2f;
+        color: #fff;
+        border-color: #6b4a2f;
+    }
+
+.best-sellers-section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+    .best-sellers-section h5 {
+        margin-bottom: 14px;
+        color: #6b4a2f;
+    }
+
+@@media (max-width: 768px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+}
+.dash-nav-link {
+    background: #6b4a2f;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s ease;
+}
+
+    .dash-nav-link:hover {
+        background: #59391f;
+        color: #fff;
+    }

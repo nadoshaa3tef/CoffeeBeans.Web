@@ -1,0 +1,335 @@
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    height: 100dvh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f1ec;
+    margin: 0;
+    overflow: hidden;
+}
+
+.pos-container {
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+}
+
+/* ==================== الجزء الرئيسي: القائمة ==================== */
+.pos-menu {
+    flex: 1 1 60%;
+    min-width: 0;
+    padding: clamp(6px, 1.5vw, 20px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.pos-header {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+    .pos-header h4 {
+        font-size: clamp(13px, 1.8vw, 22px);
+        white-space: nowrap;
+        margin: 0;
+    }
+
+.category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
+}
+
+    .category-tabs .nav-link {
+        background: #fff;
+        border: 2px solid #d8c9b8;
+        border-radius: 30px;
+        padding: clamp(5px, 1vw, 12px) clamp(10px, 2vw, 24px);
+        font-weight: 600;
+        color: #6b4a2f;
+        white-space: nowrap;
+        font-size: clamp(11px, 1.2vw, 16px);
+    }
+
+        .category-tabs .nav-link.active {
+            background: #6b4a2f;
+            color: #fff;
+            border-color: #6b4a2f;
+        }
+
+/* الشبكة: minmax أكبر شوية عشان الأسماء الطويلة (زي أصناف الوافل) تاخد مساحة كافية */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(95px, 12vw, 155px), 1fr));
+    gap: clamp(8px, 1.4vw, 18px);
+    overflow-y: auto;
+    padding-bottom: 12px;
+    align-content: start;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* الكارت: بدون aspect-ratio ثابت عشان يقدر يكبر لو الاسم اتلف على أكتر من سطر
+   واستخدام space-between عشان الاسم والسعر ميتلخبطوش فوق بعض أبداً */
+.item-card {
+    border-radius: 12px;
+    padding: clamp(8px, 1.4vw, 14px) 6px;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.08s ease;
+}
+
+    .item-card:active {
+        transform: scale(0.94);
+    }
+
+.item-name {
+    font-size: clamp(10px, 1.15vw, 14px);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+    margin-bottom: 4px;
+}
+
+.item-price {
+    font-size: clamp(9px, 1vw, 12px);
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+/* ==================== السلة (جنب القائمة دايماً) ==================== */
+.pos-cart {
+    flex: 1 1 40%;
+    max-width: 420px;
+    min-width: 200px;
+    height: 100vh;
+    height: 100dvh;
+    background: #fff;
+    border-left: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(6px, 1.5vw, 18px);
+    overflow: hidden;
+}
+
+.cart-title {
+    font-weight: 700;
+    color: #6b4a2f;
+    font-size: clamp(12px, 1.6vw, 20px);
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}
+
+.cart-items {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border-bottom: 2px dashed #ddd;
+    padding-bottom: 6px;
+    min-height: 0;
+}
+
+.cart-line {
+    padding: 6px 4px;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.cart-line-name {
+    flex: 1 1 100%;
+    font-weight: 600;
+    font-size: clamp(10px, 1.3vw, 16px);
+    margin-bottom: 3px;
+}
+
+.cart-line-qty button {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+}
+
+.cart-line-total {
+    min-width: 50px;
+    text-align: left;
+    font-weight: 700;
+    font-size: clamp(9px, 1.2vw, 15px);
+}
+
+.cart-summary {
+    padding: 6px 4px;
+    font-size: clamp(10px, 1.2vw, 15px);
+    flex-shrink: 0;
+}
+
+.grand-total {
+    font-size: clamp(14px, 2vw, 24px);
+    font-weight: 800;
+    color: #6b4a2f;
+}
+
+.cart-actions {
+    flex-shrink: 0;
+    padding-top: 4px;
+}
+
+    .cart-actions .btn {
+        padding: clamp(6px, 1.4vw, 14px);
+        font-weight: 700;
+        border-radius: 10px;
+        font-size: clamp(10px, 1.3vw, 16px);
+    }
+
+/* ==================== تصغير تدريجي مع تصغير العرض ==================== */
+
+@media (max-width: 1100px) {
+    .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .pos-cart {
+        min-width: 190px;
+        max-width: 340px;
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .pos-header h4 {
+        font-size: 12px;
+    }
+
+    .pos-cart {
+        min-width: 170px;
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+        gap: 5px;
+    }
+
+    .item-name {
+        font-size: 9px;
+    }
+
+    .item-price {
+        font-size: 8px;
+    }
+
+    .cart-actions .btn {
+        font-size: 9px;
+        padding: 6px 3px;
+    }
+}
+
+@media (max-width: 550px) {
+    .pos-menu {
+        flex: 1 1 55%;
+    }
+
+    .pos-cart {
+        flex: 1 1 45%;
+        min-width: 150px;
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    }
+}
+
+/* ==================== تصغير إضافي مع قصر الارتفاع ==================== */
+
+@media (max-height: 750px) {
+    .pos-header {
+        margin-bottom: 4px;
+    }
+
+    .category-tabs {
+        margin-bottom: 6px;
+    }
+
+    .item-card {
+        min-height: 50px;
+        padding: 4px;
+    }
+
+    .cart-line {
+        padding: 4px;
+    }
+
+    .cart-summary {
+        padding: 4px;
+    }
+
+    .cart-actions .btn {
+        padding: 6px;
+    }
+}
+
+@media (max-height: 600px) {
+    .pos-header h4 {
+        font-size: 11px;
+    }
+
+    .category-tabs .nav-link {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .item-card {
+        min-height: 42px;
+    }
+
+    .item-name {
+        font-size: 9px;
+        margin-bottom: 1px;
+    }
+
+    .item-price {
+        font-size: 8px;
+    }
+
+    .cart-title {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+
+    .cart-line-name {
+        font-size: 9px;
+    }
+
+    .grand-total {
+        font-size: 13px;
+    }
+
+    .cart-actions .btn {
+        padding: 5px;
+        font-size: 9px;
+    }
+}
